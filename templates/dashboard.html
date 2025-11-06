@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Grafana Alerts - Дашборд{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-tachometer-alt"></i> Дашборд алертов</h1>
+    <button class="btn btn-outline-secondary" onclick="location.reload()">
+        <i class="fas fa-sync-alt"></i> Обновить
+    </button>
+</div>
+
+<div class="row">
+    <!-- Статистика по состояниям -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-chart-pie"></i> Распределение по состояниям</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    {% for state, count in states.items() %}
+                    <div class="col-md-2 col-4 mb-3">
+                        <div class="state-count {{ state | alert_badge_class }}">
+                            {{ count }}
+                        </div>
+                        <div class="text-muted small text-uppercase">
+                            {{ state }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-info-circle"></i> Общая информация</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Всего алертов:</strong> {{ total_alerts }}</p>
+                <p><strong>Активных алертов:</strong> {{ states.get('Error', 0) + states.get('Alerting', 0) }}</p>
+                <p><strong>Нормальных:</strong> {{ states.get('Normal', 0) }}</p>
+                <p><strong>В ожидании:</strong> {{ states.get('Pending', 0) }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0"><i class="fas fa-list"></i> Быстрые действия</h5>
+            </div>
+            <div class="card-body">
+                <a href="/" class="btn btn-primary me-2">
+                    <i class="fas fa-bell"></i> Все алерты
+                </a>
+                <a href="/api/alerts" target="_blank" class="btn btn-outline-secondary me-2">
+                    <i class="fas fa-code"></i> JSON API
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
