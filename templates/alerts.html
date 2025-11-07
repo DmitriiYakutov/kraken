@@ -126,7 +126,11 @@
     {% if sound_enabled %}
     function playAlertSound() {
         if (alertSound) {
-            alertSound.volume = 0.7;
+            alertSound.volume = 1;
+            alertSound.play().catch(e => console.log('Audio play failed:', e));
+        }
+        if (resolveSound) {
+            alertSound.volume = 1;
             alertSound.play().catch(e => console.log('Audio play failed:', e));
         }
     }
@@ -179,11 +183,15 @@
                     }
                     // Воспроизводим звук если есть новые алерты и звук включен
                     if (data.should_play_sound) {
-                        alertSound.volume = 0.7;
+                        alertSound.volume = 1;
                         alertSound.play().catch(e => console.log('Audio play failed:', e));
                     }
-                } else if (alertBadge) {
+                } else {
                     alertBadge.remove();
+                    if (data.should_play_sound) {
+                        resolveSound.volume = 1;
+                        resolveSound.play().catch(e => console.log('Audio play failed:', e));
+                    }
                 }
 
                 // Обновляем время последнего обновления
@@ -215,7 +223,7 @@
     // Тестирование звука
     function testSound() {
         if (alertSound) {
-            alertSound.volume = 0.3;
+            alertSound.volume = 0.5;
             alertSound.play().catch(e => console.log('Audio test failed:', e));
         }
     }
